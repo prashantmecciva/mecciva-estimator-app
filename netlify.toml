@@ -1,0 +1,14 @@
+[build]
+  publish = "client/dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["@prisma/client", ".prisma"]
+  included_files = ["server/prisma/**", "server/node_modules/.prisma/**", "server/node_modules/@prisma/client/**"]
+
+[functions."api"]
+  timeout = 26
